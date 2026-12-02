@@ -211,7 +211,8 @@ def kpi_26(k, out):
     _style()
     s = k['seeria']
     x = [date(int(r['kuu'][:4]), int(r['kuu'][5:]), 1) for r in s]
-    kihid = [('mitteoluline', '#9aa5b1'), ('oluline', ORANZ), ('kriitiline', CRIT)]
+    # KPI on kriitilised (punane); oluline ja mitteoluline on taustastatistika, kaks halli.
+    kihid = [('mitteoluline', '#b9c1ca'), ('oluline', '#6b7785'), ('kriitiline', CRIT)]
     fig, ax = plt.subplots(figsize=FIGSIZE)
     _base(ax)
     alus = [0] * len(s)
@@ -224,7 +225,7 @@ def kpi_26(k, out):
     ax.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
     ax.xaxis.set_major_locator(md.MonthLocator())
     ax.xaxis.set_major_formatter(md.DateFormatter('%m.%Y'))
-    ax.legend([Patch(color=c) for _, c in kihid[::-1]] + [Patch(color='#9aa5b1', alpha=.35)],
+    ax.legend([Patch(color=c) for _, c in kihid[::-1]] + [Patch(color='#6b7785', alpha=.35)],
               [v for v, _ in kihid[::-1]] + ['heledam: near-miss'],
               loc='upper left', frameon=False, fontsize=11)
     _save(fig, out)
