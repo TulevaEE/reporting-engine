@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent / 'common' / 'scripts
 from gateway_client import GatewayClient
 from unit_prices import fetch_unit_prices
 import dashboard_cards
+import incidents
 
 
 # Consolidated KPI card — the primary data source (monthly time series).
@@ -90,7 +91,9 @@ VP_GOAL_CARDS = {
         'target_label': '400',
         'unit': 'count',
     },
-    2634: {
+    # Kuu lõpu seis (järgmise kuu esimene snapshot). 2634 on nädalavaade ja selle
+    # viimane rida on kuu viimase pühapäeva, mitte kuu lõpu seis.
+    3460: {
         'key': 'goal_4',
         'title': 'Kõrge palgaga kogujad tõstavad II samba maksemäära',
         'target': 1000,
@@ -138,6 +141,10 @@ def fetch_monthly_data(year: int, month: int) -> dict:
     # Osakuhinna võrdlus avalikest allikatest (kaardi 2245 asemel), vt unit_prices.py.
     print("  Fetching unit prices (pensionikeskus, MSCI, Eurostat)...")
     data['unit_prices'] = fetch_unit_prices(year, month)
+
+    # KPI 2.6: intsidendid kuus olulisuse järgi, monorepo intsidentide registrist (incidents.py).
+    print("  Reading incident register (monorepo)...")
+    data['intsidendid'] = incidents.aggregate(year, month)
 
     # Primary consolidated KPI card (full monthly time series).
     print(f"  Fetching [{PRIMARY_CARD_ID}] {PRIMARY_CARD_NAME} (primary)...")

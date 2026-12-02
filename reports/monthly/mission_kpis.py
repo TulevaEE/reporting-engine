@@ -9,6 +9,7 @@ Andmed tulevad ``data/YYYY-MM.yaml`` failist:
     cards / Täiendavasse ... maksed (2747, v_tkf_kpi)   2.2 (kogumisfondi sissemaksed)
     cards / uute kogujate arv, kogu ajalugu (2748)      2.3
     cards / sihikindluse trepp (2741)                   2.4 ja north star
+    intsidendid (monorepo intsidentide register)        2.6, vt incidents.py
 
 Sõnaline osa (miks me seda mõõdame) tuleb monorepo failist
 ``work/tonu/noukogu/mission-scoreboard/kpi-tekstid.yaml``: see on narratiiv, mitte
@@ -210,9 +211,38 @@ def compute(data: dict, year: int, month: int) -> dict:
                     'markus': 'Ainult teise fondi lahkujad, tühistatud avaldused maha arvatud; '
                               'väljujad on eraldi rida. Nimetaja on varade maht 12 kuud tagasi. '
                               'Kaart 2578.'},
-            '2.6': {'vaartus': None, 'seeria': [], 'staatus': 'töös'},
+            '2.6': kpi_26(data, year, month),
         },
     }
+
+
+INTS_GRAAFIK_ALGUS = '2026-01'   # register on täielik alates 2026
+
+
+def kpi_26(data: dict, year: int, month: int) -> dict:
+    """Kriitilised intsidendid viimase 12 kuu jooksul; graafik kõik olulisuse järgi.
+
+    Vanemate kuude andmefailides ``intsidendid`` puudub: siis jääb paneel „töös".
+    """
+    ints = data.get('intsidendid')
+    if not ints:
+        return {'vaartus': None, 'seeria': [], 'staatus': 'töös'}
+    kuud = ints['kuud']
+    if kuud[-1]['kuu'] != f'{year}-{month:02d}':
+        raise SystemExit(f"intsidendid: viimane kuu {kuud[-1]['kuu']}, ootasin {year}-{month:02d}")
+    aken = kuud[-12:]
+    s = lambda v: sum(r[v] for r in aken)
+    return {'vaartus': s('kriitiline'), 'oluline12': s('oluline'),
+            'kokku12': s('kriitiline') + s('oluline') + s('mitteoluline'),
+            'near_miss12': sum(s(f'{o}_near_miss') for o in ('kriitiline', 'oluline', 'mitteoluline')),
+            'seeria': [r for r in kuud if r['kuu'] >= INTS_GRAAFIK_ALGUS],
+            'yhik': 'kriitilist intsidenti',
+            'markus': 'Intsidentide register (Riskijuhtimise raamistiku sisekord p 7.2), juhtum '
+                      'avastamise kuu järgi. Kriitiline on oluline juhtum, mille kohta '
+                      'Finantsinspektsioon alustas menetlust või mille potentsiaalne kahju '
+                      'ületab 50 000 eurot (p 7.2.4). Tulba heledam osa on near-miss: viga '
+                      'avastati enne, kui see kahju tekitas. Register on täielik alates 2026. '
+                      'aastast; 12 kuu summas on ka varem toimunud, kuid hiljem avastatud juhtumid.'}
 
 
 def et(v, dec=0):
@@ -234,7 +264,10 @@ def scoreboard(data: dict, year: int, month: int) -> dict:
         '2.3': (et(kpi['2.3']['vaartus']), 'inimest kuus, 12 kuu keskmine'),
         '2.4': (et(kpi['2.4']['vaartus']), 'sihikindlat kogujat'),
         '2.5': (f"{et(kpi['2.5']['vaartus'], 1)}%", 'varade mahust aastas'),
-        '2.6': ('', 'mõõdik on ettevalmistamisel'),
+        '2.6': (et(kpi['2.6']['vaartus']),
+                f"kriitilist intsidenti viimase 12 kuu jooksul; olulisi {kpi['2.6']['oluline12']}, "
+                f"kokku {kpi['2.6']['kokku12']}") if kpi['2.6']['vaartus'] is not None
+               else ('', 'mõõdik on ettevalmistamisel'),
     }
     ns = k['north_star']
     return {

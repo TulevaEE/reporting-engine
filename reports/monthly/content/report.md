@@ -64,7 +64,7 @@
 {% endif %}
 
 {% endfor -%}
-*Eesmärgid on Metabase kaartidel 2631–2634. „Sihtjoon" on lineaarne tempo sihini 30.11; II samba kaasatoomisel ja kõrge palgaga kogujate eesmärgil sihtjoont ei ole, seega on seal näha ainult seis ja siht.*
+*Eesmärgid on Metabase kaartidel 2631–2633 ja 3460. „Sihtjoon" on lineaarne tempo sihini 30.11; II samba kaasatoomisel ja kõrge palgaga kogujate eesmärgil sihtjoont ei ole, seega on seal näha ainult seis ja siht.*
 
 
 {% endif -%}

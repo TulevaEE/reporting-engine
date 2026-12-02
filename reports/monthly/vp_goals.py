@@ -1,14 +1,16 @@
 """Vahetusperioodi (VP) eesmärgid kuuaruande algusesse.
 
-Neli eesmärki, igaüks oma Metabase kaardil (2631 kuine, 2632/2633 nädalased, 2634 päevane):
+Neli eesmärki, igaüks oma Metabase kaardil (2631 ja 3460 kuised, 2632/2633 nädalased):
 
     2631  goal_1  30% III samba avaldajatest toob kaasa ka II samba
     2632  goal_2  500 sissemakse teinud OÜd
     2633  goal_3  400 last kogub püsimaksega
-    2634  goal_4  1000 kõrge palgaga koguja maksemäära tõstmise avaldust
+    3460  goal_4  1000 kõrge palgaga koguja maksemäära tõstmise avaldust (kaardi 2634
+                  kohort ja loogika, seis kuu viimase päeva lõpus; kuni 2026-10 andmefailides
+                  on kaardi 2634 nädalaread)
 
 Kaardid 2632 ja 2633 kannavad kaasa ka ``sihtjoon`` veeru — lineaarse
-tempojoone sihini VP lõpuks (30.11). Kaartidel 2631 ja 2634 sihtjoont ei ole,
+tempojoone sihini VP lõpuks (30.11). Kaartidel 2631 ja 3460 sihtjoont ei ole,
 seega neil näitame ainult seisu ja sihi, mitte vahet tempost.
 
 Andmed loetakse ``data/YYYY-MM.yaml`` failist ``vp_goals`` ploki alt, mille
@@ -44,6 +46,11 @@ def _as_date(v):
 def _day(r):
     """Rea kuupäev: nädalakaartidel ``nadal``, kuisel kaardil (2631 alates 2026-09) ``kuu``."""
     return _as_date(r['nadal'] if 'nadal' in r else r['kuu'])
+
+
+def _seis(r):
+    """Seisu kuupäev: kaardil 3460 veerg ``seis`` (kuu viimane päev), muidu rea kuupäev."""
+    return _as_date(r['seis']) if r.get('seis') else _day(r)
 
 
 def _rows(vp, key):
@@ -136,7 +143,7 @@ def summarise(vp_data: dict, year: int, month: int) -> list:
             'target_label': str(GOAL_4_TARGET),
             'current_label': f'{cur:,}'.replace(',', ' '),
             'current_note': (f'kohordist {cohort:,}'.replace(',', ' ')
-                             + f'; seis {_day(r).strftime("%d.%m")}'),
+                             + f'; seis {_seis(r).strftime("%d.%m")}'),
             'pace_label': '–',
             'gap_label': f'{MINUS}{GOAL_4_TARGET - cur:,}'.replace(',', ' '),
             'on_track': None,
@@ -304,8 +311,9 @@ def _panel_goal_2(rows, ax, target=500):
 def _panel_goal_4(rows, ax):
     """Kuu tulbad: maksemäära tõstnud, kuu jooksul lisandunud + kokku kuu lõpuks.
 
-    Kaart 2634 andis alguses nädala-, hiljem päevaridu, seega lisandus arvutatakse
-    kuu viimaste seisude vahest, mitte ``lisandunud`` veeru summast. Siht 1000 ei
+    Kaart 3460 annab kuu lõpu seisu; vanemates andmefailides on kaardi 2634 nädala- või
+    päevaread, seega lisandus arvutatakse kuu viimaste seisude vahest, mitte
+    ``lisandunud`` veeru summast. Siht 1000 ei
     mahu teljele (seis on sadades), kaugus sihist on kirjas paneeli nurgas.
     """
     BLUE, NAVY, MID = _style()
@@ -313,7 +321,7 @@ def _panel_goal_4(rows, ax):
     for r in rows:
         if r.get('tostnud') is not None:
             d = _day(r)
-            viimane[(d.year, d.month)] = (d, r['tostnud'])
+            viimane[(d.year, d.month)] = (_seis(r), r['tostnud'])
     kuud = sorted(viimane)
     cum = [viimane[k][1] for k in kuud]
     add = [c - (cum[i - 1] if i else 0) for i, c in enumerate(cum)]

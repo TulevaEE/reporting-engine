@@ -92,12 +92,15 @@ Me ei tea, millal me eesmärgini jõuame, ega ürita seda ennustada. Meil on vii
 
 <!-- /comment:kpi_25 -->
 
-### Tõsiste intsidentide arv (töös)
+### Kriitiliste intsidentide arv
 
 *Madalad kulud põhinevad operatsioonilisel efektiivsusel. Hästi automatiseeritud ja optimaalne ettevõte ei tee vigu.*
 
-*mõõdik on ettevalmistamisel*
+**0** kriitilist intsidenti viimase 12 kuu jooksul; olulisi 8, kokku 36
 
+![KPI 2.6](charts/mission_26.png)
+
+*Intsidentide register (Riskijuhtimise raamistiku sisekord p 7.2), juhtum avastamise kuu järgi. Kriitiline on oluline juhtum, mille kohta Finantsinspektsioon alustas menetlust või mille potentsiaalne kahju ületab 50 000 eurot (p 7.2.4). Tulba heledam osa on near-miss: viga avastati enne, kui see kahju tekitas. Register on täielik alates 2026. aastast; 12 kuu summas on ka varem toimunud, kuid hiljem avastatud juhtumid.*
 
 
 <!-- comment:kpi_26 -->
@@ -135,12 +138,12 @@ Me ei tea, millal me eesmärgini jõuame, ega ürita seda ennustada. Meil on vii
 
 ### Kõrge palgaga kogujad tõstavad maksemäära
 
-**298** kohordist 4 512; seis 23.11; siht 1000
+**451** kohordist 4 512; seis 30.11; siht 1000
 
 ![Kõrge palgaga kogujad tõstavad maksemäära](charts/vp_goal_4.png)
 
 
-*Eesmärgid on Metabase kaartidel 2631–2634. „Sihtjoon" on lineaarne tempo sihini 30.11; II samba kaasatoomisel ja kõrge palgaga kogujate eesmärgil sihtjoont ei ole, seega on seal näha ainult seis ja siht.*
+*Eesmärgid on Metabase kaartidel 2631–2633 ja 3460. „Sihtjoon" on lineaarne tempo sihini 30.11; II samba kaasatoomisel ja kõrge palgaga kogujate eesmärgil sihtjoont ei ole, seega on seal näha ainult seis ja siht.*
 
 
 <h2 id="tulemused" class="sektsioon" style="text-align:center">Tulemuste ülevaade</h2>

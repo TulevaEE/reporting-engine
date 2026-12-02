@@ -13615,121 +13615,37 @@ vp_goals:
       pusimakse_osakaal: 0.581
       taielik: false
   goal_4:
-    card_id: 2634
+    card_id: 3460
     key: goal_4
     title: Kõrge palgaga kogujad tõstavad II samba maksemäära
     target: 1000
     target_label: '1000'
     unit: count
     data:
-    - nadal: '2026-07-27'
+    - kuu: '2026-08-01'
+      seis: '2026-08-31'
       kohort: 4512
-      tostnud: 0
-      tostnud_pct: 0.0
-      lisandunud: 0
-      seis snapshot'is: '2026-08-03'
-    - nadal: '2026-08-03'
+      tostnud: 25
+      tostnud_pct: 0.55
+      seis snapshot'is: '2026-09-01'
+    - kuu: '2026-09-01'
+      seis: '2026-09-30'
       kohort: 4512
-      tostnud: 8
-      tostnud_pct: 0.18
-      lisandunud: 8
-      seis snapshot'is: '2026-08-10'
-    - nadal: '2026-08-10'
+      tostnud: 53
+      tostnud_pct: 1.17
+      seis snapshot'is: '2026-10-01'
+    - kuu: '2026-10-01'
+      seis: '2026-10-31'
       kohort: 4512
-      tostnud: 11
-      tostnud_pct: 0.24
-      lisandunud: 3
-      seis snapshot'is: '2026-08-17'
-    - nadal: '2026-08-17'
+      tostnud: 106
+      tostnud_pct: 2.35
+      seis snapshot'is: '2026-11-01'
+    - kuu: '2026-11-01'
+      seis: '2026-11-30'
       kohort: 4512
-      tostnud: 17
-      tostnud_pct: 0.38
-      lisandunud: 6
-      seis snapshot'is: '2026-08-24'
-    - nadal: '2026-08-24'
-      kohort: 4512
-      tostnud: 24
-      tostnud_pct: 0.53
-      lisandunud: 7
-      seis snapshot'is: '2026-08-31'
-    - nadal: '2026-08-31'
-      kohort: 4512
-      tostnud: 31
-      tostnud_pct: 0.69
-      lisandunud: 7
-      seis snapshot'is: '2026-09-07'
-    - nadal: '2026-09-07'
-      kohort: 4512
-      tostnud: 44
-      tostnud_pct: 0.98
-      lisandunud: 13
-      seis snapshot'is: '2026-09-14'
-    - nadal: '2026-09-14'
-      kohort: 4512
-      tostnud: 45
-      tostnud_pct: 1.0
-      lisandunud: 1
-      seis snapshot'is: '2026-09-21'
-    - nadal: '2026-09-21'
-      kohort: 4512
-      tostnud: 50
-      tostnud_pct: 1.11
-      lisandunud: 5
-      seis snapshot'is: '2026-09-28'
-    - nadal: '2026-09-28'
-      kohort: 4512
-      tostnud: 56
-      tostnud_pct: 1.24
-      lisandunud: 6
-      seis snapshot'is: '2026-10-05'
-    - nadal: '2026-10-05'
-      kohort: 4512
-      tostnud: 74
-      tostnud_pct: 1.64
-      lisandunud: 18
-      seis snapshot'is: '2026-10-12'
-    - nadal: '2026-10-12'
-      kohort: 4512
-      tostnud: 84
-      tostnud_pct: 1.86
-      lisandunud: 10
-      seis snapshot'is: '2026-10-19'
-    - nadal: '2026-10-19'
-      kohort: 4512
-      tostnud: 93
-      tostnud_pct: 2.06
-      lisandunud: 9
-      seis snapshot'is: '2026-10-26'
-    - nadal: '2026-10-26'
-      kohort: 4512
-      tostnud: 111
-      tostnud_pct: 2.46
-      lisandunud: 18
-      seis snapshot'is: '2026-11-02'
-    - nadal: '2026-11-02'
-      kohort: 4512
-      tostnud: 161
-      tostnud_pct: 3.57
-      lisandunud: 50
-      seis snapshot'is: '2026-11-09'
-    - nadal: '2026-11-09'
-      kohort: 4512
-      tostnud: 196
-      tostnud_pct: 4.34
-      lisandunud: 35
-      seis snapshot'is: '2026-11-16'
-    - nadal: '2026-11-16'
-      kohort: 4512
-      tostnud: 260
-      tostnud_pct: 5.76
-      lisandunud: 64
-      seis snapshot'is: '2026-11-23'
-    - nadal: '2026-11-23'
-      kohort: 4512
-      tostnud: 298
-      tostnud_pct: 6.6
-      lisandunud: 38
-      seis snapshot'is: '2026-11-30'
+      tostnud: 451
+      tostnud_pct: 10.0
+      seis snapshot'is: '2026-12-01'
 unit_prices:
 - Key: EE3600109435
   Date: '2020-12-31'
@@ -33031,3 +32947,169 @@ unit_prices:
   Date: '2026-11-01'
   Value: 104.96
   Provider: EUROSTAT
+intsidendid:
+  allikas: knowledge/regulations/riskijuhtimine/intsidendid/intsidentide-register.csv
+  registri_commit: cfc8b1db 2026-11-19
+  loetud: '2026-12-02'
+  kuud:
+  - kuu: 2025-01
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-02
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-03
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-04
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-05
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-06
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-07
+    kriitiline: 1
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-08
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-09
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-10
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-11
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2025-12
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 0
+    mitteoluline_near_miss: 0
+  - kuu: 2026-01
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 5
+    mitteoluline_near_miss: 0
+  - kuu: 2026-02
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 3
+    mitteoluline_near_miss: 1
+  - kuu: 2026-03
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 3
+    mitteoluline_near_miss: 1
+  - kuu: 2026-04
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 2
+    oluline_near_miss: 0
+    mitteoluline: 2
+    mitteoluline_near_miss: 1
+  - kuu: 2026-05
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 1
+    mitteoluline_near_miss: 0
+  - kuu: 2026-06
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 2
+    oluline_near_miss: 0
+    mitteoluline: 5
+    mitteoluline_near_miss: 2
+  - kuu: 2026-07
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 2
+    mitteoluline_near_miss: 1
+  - kuu: 2026-08
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 1
+    mitteoluline_near_miss: 1
+  - kuu: 2026-09
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 4
+    oluline_near_miss: 1
+    mitteoluline: 2
+    mitteoluline_near_miss: 0
+  - kuu: 2026-10
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 2
+    mitteoluline_near_miss: 0
+  - kuu: 2026-11
+    kriitiline: 0
+    kriitiline_near_miss: 0
+    oluline: 0
+    oluline_near_miss: 0
+    mitteoluline: 2
+    mitteoluline_near_miss: 2

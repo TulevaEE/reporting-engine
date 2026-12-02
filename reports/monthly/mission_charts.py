@@ -203,6 +203,33 @@ def kpi_25(k, out):
     _save(fig, out)
 
 
+def kpi_26(k, out):
+    """Intsidendid kuus olulisuse järgi; near-miss sama värvi heledamalt."""
+    import matplotlib.pyplot as plt
+    import matplotlib.dates as md
+    from matplotlib.patches import Patch
+    _style()
+    s = k['seeria']
+    x = [date(int(r['kuu'][:4]), int(r['kuu'][5:]), 1) for r in s]
+    kihid = [('mitteoluline', '#9aa5b1'), ('oluline', ORANZ), ('kriitiline', CRIT)]
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    _base(ax)
+    alus = [0] * len(s)
+    for v, c in kihid:
+        for nm, a in ((False, 1.0), (True, .35)):
+            h = [r[f'{v}_near_miss'] if nm else r[v] - r[f'{v}_near_miss'] for r in s]
+            ax.bar(x, h, bottom=alus, width=22, color=c, alpha=a, zorder=2)
+            alus = [b + y for b, y in zip(alus, h)]
+    ax.set_ylim(0, max(8, max(alus) + 1))
+    ax.yaxis.set_major_locator(plt.MaxNLocator(integer=True))
+    ax.xaxis.set_major_locator(md.MonthLocator())
+    ax.xaxis.set_major_formatter(md.DateFormatter('%m.%Y'))
+    ax.legend([Patch(color=c) for _, c in kihid[::-1]] + [Patch(color='#9aa5b1', alpha=.35)],
+              [v for v, _ in kihid[::-1]] + ['heledam: near-miss'],
+              loc='upper left', frameon=False, fontsize=11)
+    _save(fig, out)
+
+
 def generate_charts(k: dict, charts_dir: Path) -> dict:
     """k = mission_kpis.compute(). Tagastab {nimi: suhteline tee}."""
     charts_dir.mkdir(parents=True, exist_ok=True)
@@ -210,7 +237,8 @@ def generate_charts(k: dict, charts_dir: Path) -> dict:
     joonised = [('mission_north_star', north_star, k['north_star'])] + [
         (f"mission_{nr.replace('.', '')}", f, k['kpi'][nr])
         for nr, f in (('2.1', kpi_21), ('2.2', kpi_22), ('2.3', kpi_23),
-                      ('2.4', kpi_24), ('2.5', kpi_25))]
+                      ('2.4', kpi_24), ('2.5', kpi_25), ('2.6', kpi_26))
+        if k['kpi'][nr].get('seeria')]
     for nimi, f, arg in joonised:
         f(arg, charts_dir / f'{nimi}.png')
         out[nimi] = f'charts/{nimi}.png'
