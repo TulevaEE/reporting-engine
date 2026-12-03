@@ -1065,55 +1065,8 @@ def generate_waterfall_chart(growth_data, title, output_file: Path):
     """Generate a waterfall bar chart for growth sources."""
     print(f"Generating waterfall: {title}...")
 
-    labels = [row['kasvuallikas'] for row in growth_data]
-    values = [row['väärtus'] for row in growth_data]
-
-    # Calculate running total for the waterfall
-    cumulative = 0
-    bottoms = []
-    bar_colors = []
-    for v in values:
-        if v >= 0:
-            bottoms.append(cumulative)
-            bar_colors.append(POSITIVE_COLOR)
-        else:
-            bottoms.append(cumulative + v)
-            bar_colors.append(NEGATIVE_COLOR)
-        cumulative += v
-
-    # Add total bar
-    labels.append('KOKKU')
-    values.append(cumulative)
-    bottoms.append(0)
-    bar_colors.append(TOTAL_COLOR)
-
     fig, ax = plt.subplots(figsize=(8, 5))
-
-    x = np.arange(len(labels))
-    bars = ax.bar(x, [abs(v) for v in values], bottom=bottoms, color=bar_colors,
-                  width=0.6, edgecolor='white', linewidth=0.5)
-
-    # Add value labels on bars
-    for i, (bar, val) in enumerate(zip(bars, values)):
-        y_pos = bottoms[i] + abs(val) / 2
-        label = f'{val:+.1f}' if i < len(values) - 1 else f'{val:.1f}'
-        ax.text(bar.get_x() + bar.get_width() / 2, y_pos,
-                label, ha='center', va='center', fontsize=9,
-                fontweight='bold', color='white')
-
-    # Add connector lines between bars (not to total)
-    for i in range(len(values) - 2):
-        top = bottoms[i] + abs(values[i]) if values[i] >= 0 else bottoms[i]
-        ax.plot([x[i] + 0.3, x[i+1] - 0.3],
-                [bottoms[i] + (values[i] if values[i] >= 0 else 0)] * 2,
-                color='gray', linewidth=0.5, linestyle='-')
-
-    ax.set_title(title, fontweight='bold', color=TULEVA_NAVY)
-    ax.set_ylabel('M EUR')
-    ax.set_xticks(x)
-    ax.set_xticklabels([textwrap.fill(l, 12) for l in labels], fontsize=9)
-    ax.axhline(y=0, color='gray', linewidth=0.5)
-    ax.grid(axis='y', alpha=0.3)
+    _draw_waterfall_on_ax(ax, growth_data, title)
 
     plt.tight_layout()
     plt.savefig(output_file)
@@ -1138,9 +1091,10 @@ def _draw_waterfall_on_ax(ax, growth_data, title):
             bar_colors.append(NEGATIVE_COLOR)
         cumulative += v
 
+    # Kogukasv võib olla negatiivne (nt turu langus): tulp läheb nullist alla.
     labels.append('KOKKU')
     values.append(cumulative)
-    bottoms.append(0)
+    bottoms.append(min(0, cumulative))
     bar_colors.append(TOTAL_COLOR)
 
     x = np.arange(len(labels))
@@ -1165,6 +1119,13 @@ def _draw_waterfall_on_ax(ax, growth_data, title):
     ax.set_xticklabels([textwrap.fill(l, 12) for l in labels], fontsize=9)
     ax.axhline(y=0, color='gray', linewidth=0.5)
     ax.grid(axis='y', alpha=0.3)
+
+    # Tulpade servad on matplotlibis „kleepuvad": negatiivne tulp jääks telje
+    # serva vastu. Varu ainult nullist erineval küljel, positiivne graafik algab nullist.
+    lo = min(0, min(bottoms))
+    hi = max(0, max(b + abs(v) for b, v in zip(bottoms, values)))
+    pad = (hi - lo) * 0.05
+    ax.set_ylim(lo - pad if lo < 0 else 0, hi + pad if hi > 0 else 0)
 
 
 def generate_combined_waterfall_chart(month_data, ytd_data, month_title, ytd_title, output_file: Path):
