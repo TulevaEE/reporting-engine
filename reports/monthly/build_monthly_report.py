@@ -497,6 +497,8 @@ def build_md(year: int, month: int) -> Path:
     # Kaust charts/ on kogu aasta peale ühine: lisa graafik ainult siis, kui selle kuu andmetes on kaart 2866.
     if data.get('cards', {}).get('Brutomarginaal ja püsikulud 12 kuud', {}).get('data'):
         chart_paths['financials_trend'] = 'charts/financials_trend.png'
+    if data.get('cards', {}).get('Kulud kokku 12 kuud', {}).get('data'):
+        chart_paths['costs_trend'] = 'charts/costs_trend.png'
 
     # Pre-process data first so the official active-investor count is available.
     report = preprocess_data(data, year, month)

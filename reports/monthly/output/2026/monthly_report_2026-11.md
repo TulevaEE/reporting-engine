@@ -345,17 +345,22 @@ Me ei tea, millal me eesmärgini jõuame, ega ürita seda ennustada. Meil on vii
 
 | KPI | November 2026 | YoY | YTD | YoY |
 |---------|:---:|:---:|:---:|:---:|
-| Brutomarginaal pärast litsentsitasu | 155,619 EUR | *5%* | 1,668,041 EUR | *12%* |
-| Tööjõukulud | -92,014 EUR | *26%* | -956,723 EUR | *-2%* |
-| Mitmesugused tegevuskulud | -28,789 EUR | *19%* | -240,682 EUR | *-7%* |
-| Ebitda/ärikasum | 34,816 EUR | *-32%* | 470,637 EUR | *82%* |
-| Puhaskasum | 28,506 EUR | *-38%* | 404,436 EUR | *100%* |
+| Brutomarginaal pärast litsentsitasu | 174,540 EUR | *17%* | 1,686,963 EUR | *13%* |
+| Tööjõukulud | -79,623 EUR | *9%* | -944,332 EUR | *-3%* |
+| Mitmesugused tegevuskulud | -26,145 EUR | *8%* | -238,038 EUR | *-8%* |
+| Ebitda/ärikasum | 68,772 EUR | *34%* | 504,593 EUR | *95%* |
+| Puhaskasum | 61,852 EUR | *36%* | 437,783 EUR | *117%* |
 | **Litsentsitasu ühistule** | **74,404 EUR** | ***33%*** | **745,637 EUR** | ***39%*** |
 
 
 ![Brutomarginaal ja püsikulud](charts/financials_trend.png)
 
 *Tulbad on kalendriaastad ja viimased 12 kuud. Tulba kõrgus on brutomarginaal enne litsentsitasu: püsikulud, EBITDA ja litsentsitasu ühistule. Brutomarginaal % mahust = brutomarginaal jagatud fondide 12 kuu keskmise mahuga, nagu tegevusaruandes. EBITDA on Tuleva Fondid AS juhtimisarvestuse järgi (brutomarginaal pärast litsentsitasu miinus püsikulud) ja erineb tegevusaruannetes avaldatud ärikasumist ja ühistu konsolideeritud EBITDA-st. Finantsinspektsiooni trahv on 2023. aasta kuludes tegelikus suuruses (17 500 €, kuludesse kanti 100 000 € eraldis) ja 2024. aastast on maha võetud eraldise vähendamise erakorraline tulu (82 500 €).*
+
+
+![Kulud kokku ja kulud % fondide mahust](charts/costs_trend.png)
+
+*Kulud kokku on Tuleva Fondid AS kõik kulud ilma põhivara kulumita, millele on lisatud kapitaliseeritud arendusväljaminekud, nagu blogis „[Mida räägivad meile fondivalitsejate 2025. aasta aruanded](https://tuleva.ee/analuusid/mida-raagivad-meile-fondivalitsejate-2025-aasta-aruanded/)". Fondidega seotud kulud on depootasu, registripidaja ja muud fondide teenustasud. Kulud % mahust = kulud kokku jagatud fondide 12 kuu keskmise mahuga. Võrdluseks: nelja panga fondivalitseja kulud olid 2025. aastal 0,49% nende II ja III samba varade mahust. Püsikuludes on sama Finantsinspektsiooni trahvi kohandus nagu eelmisel graafikul.*
 
 
 *Kuu numbrid on hinnang: tulud on arvutatud kuu tegeliku fondide mahu põhjal, kulud on teadaolevad kulud. Raamatupidamise tegelikud andmed lisanduvad kuu keskel ja siis võivad kuu ja YTD numbrid muutuda.*
