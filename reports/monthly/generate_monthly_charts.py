@@ -1256,6 +1256,90 @@ def generate_financials_trend_chart(trend_data, output_dir: Path):
     print(f"  Saved: {output_file}")
 
 
+def generate_costs_trend_chart(trend_data, output_dir: Path):
+    """Tuleva Fondid AS kulud kokku aastate kaupa ja % fondide mahust (kaart COSTS_TREND_CARD_ID).
+
+    Kulud kokku nagu blogis „Mida räägivad meile fondivalitsejate 2025. aasta aruanded":
+    kõik kulud ilma põhivara kulumita, kapitaliseeritud arendusväljaminekud juures.
+    Ülemine paneel: kulud kokku % fondide 12 kuu keskmisest mahust, telg nullist.
+    Alumine paneel: virnastatud püsikulud, arendus ja optsioonid, fondidega seotud kulud
+    ja litsentsitasu. Püsikuludel on sama Finantsinspektsiooni trahvi kohandus nagu
+    brutomarginaali graafikul.
+    """
+    print("Generating costs trend chart...")
+
+    labels = [str(r['Periood']).replace('12 kuud kuni ', '12 kuud\nkuni ') for r in trend_data]
+    adjust = np.array([FIXED_COST_ADJUSTMENTS.get(int(r['Periood']), 0)
+                       if str(r['Periood']).isdigit() else 0 for r in trend_data])
+    layers = [
+        ('Püsikulud', TULEVA_NAVY, 'white',
+         np.array([r['Püsikulud 12k'] for r in trend_data]) + adjust),
+        ('Arendus ja optsioonid', TULEVA_BLUE, 'white',
+         np.array([r['Arendus ja optsioonid 12k'] for r in trend_data])),
+        ('Fondidega seotud kulud (depootasu jm)', '#B8C4D0', TULEVA_NAVY,
+         np.array([r['Fondidega seotud kulud 12k'] for r in trend_data])),
+        ('Litsentsitasu ühistule', LIGHT_BLUE, TULEVA_NAVY,
+         np.array([r['Litsentsitasu 12k'] for r in trend_data])),
+    ]
+    total = sum(v for *_, v in layers)
+    aum = np.array([r['Keskmine maht 12k'] for r in trend_data])
+    cost_pct = total / aum * 100
+    alpha = [0.5 if r.get('Seis') != 'tegelik' else 1.0 for r in trend_data]
+
+    fig, (ax_pct, ax) = plt.subplots(2, 1, figsize=(14, 8.5), sharex=True,
+                                     gridspec_kw={'height_ratios': [1, 2.2]})
+    x = np.arange(len(labels))
+    width = 0.6
+
+    bottom = np.zeros(len(labels))
+    for _, color, text_color, values in layers:
+        k = values / 1000
+        for i in x:
+            ax.bar(i, k[i], width, bottom=bottom[i], color=color, alpha=alpha[i], zorder=2)
+            if k[i] >= 150:
+                ax.text(i, bottom[i] + k[i] / 2, f'{k[i]:,.0f}', ha='center', va='center',
+                        fontsize=11, color=text_color, zorder=3)
+        bottom += k
+    for i in x:
+        ax.annotate(f'{bottom[i]:,.0f}', (i, bottom[i]), textcoords="offset points",
+                    xytext=(0, 4), ha='center', fontsize=12, fontweight='bold', color=TULEVA_NAVY)
+
+    ax_pct.plot(x, cost_pct, color=NEGATIVE_COLOR, linewidth=2, marker='o', markersize=6, zorder=4)
+    for i in x:
+        ax_pct.annotate(f'{cost_pct[i]:.2f}%'.replace('.', ','), (i, cost_pct[i]),
+                        textcoords="offset points", xytext=(0, 10), ha='center',
+                        fontweight='bold', fontsize=12, color=NEGATIVE_COLOR)
+    ax_pct.set_ylabel('% mahust', fontsize=13)
+    ax_pct.set_ylim(0, cost_pct.max() * 1.35)
+    ax_pct.yaxis.set_major_formatter(
+        mticker.FuncFormatter(lambda v, _: f'{v:.2f}%'.replace('.', ',')))
+    ax_pct.tick_params(axis='y', labelsize=12)
+    ax_pct.grid(axis='y', alpha=0.3, zorder=0)
+    ax_pct.set_title('Kulud kokku ja kulud % fondide keskmisest mahust', fontweight='bold',
+                     color=TULEVA_NAVY, fontsize=15)
+
+    ax.set_ylabel('tuh EUR', fontsize=13)
+    ax.tick_params(axis='y', labelsize=12)
+    ax.set_ylim(0, bottom.max() * 1.12)
+    ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f'{v:,.0f}'))
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=13)
+    ax.grid(axis='y', alpha=0.3, zorder=0)
+
+    from matplotlib.patches import Patch
+    legend_elements = [Patch(facecolor=color, label=name) for name, color, _, _ in layers]
+    if any(a < 1 for a in alpha):
+        legend_elements.append(Patch(facecolor=TULEVA_NAVY, alpha=0.5, label='Hinnang'))
+    ax.legend(handles=legend_elements, loc='upper center', bbox_to_anchor=(0.5, -0.2),
+              ncol=3, fontsize=11, frameon=False)
+
+    plt.tight_layout()
+    output_file = output_dir / 'costs_trend.png'
+    plt.savefig(output_file)
+    plt.close()
+    print(f"  Saved: {output_file}")
+
+
 def generate_tkf_contributions_chart(rows, output_dir: Path):
     """Kogumisfondi sissemaksed kuude kaupa, virnastatud: eraisikud, lapsed, ettevõtted (kaart 2975).
 
@@ -1425,6 +1509,11 @@ def generate_monthly_charts(year: int, month: int) -> Path:
     trend = cards.get('Brutomarginaal ja püsikulud 12 kuud', {}).get('data', [])
     if trend:
         generate_financials_trend_chart(trend, output_dir)
+
+    # 7. peatüki kulugraafik aastate kaupa
+    costs = cards.get('Kulud kokku 12 kuud', {}).get('data', [])
+    if costs:
+        generate_costs_trend_chart(costs, output_dir)
 
     print(f"\nAll monthly charts saved to: {output_dir}")
     return output_dir

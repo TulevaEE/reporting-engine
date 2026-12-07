@@ -47,6 +47,9 @@ FINANCIALS_CARD_NAME = 'Tuleva finantstulemused'
 # 7. peatüki graafik: brutomarginaal, püsikulud ja EBITDA täisaastate ja viimase 12 kuu kaupa, brutomarginaal % mahust.
 FINANCIALS_TREND_CARD_ID = 2866
 FINANCIALS_TREND_CARD_NAME = 'Brutomarginaal ja püsikulud 12 kuud'
+# 7. peatüki kulugraafik: kulud kokku täisaastate ja viimase 12 kuu kaupa, kulud % mahust.
+COSTS_TREND_CARD_ID = 3637
+COSTS_TREND_CARD_NAME = 'Kulud kokku 12 kuud'
 
 # Kogumisfondi sissemaksed kuude kaupa liigiti (eraisikud, lapsed, ettevõtted), EUR.
 TKF_BY_TYPE_CARD_ID = 2975
@@ -120,7 +123,7 @@ def fetch_monthly_data(year: int, month: int) -> dict:
     client = GatewayClient()
 
     # Gateway annab ridu ainult agentidele antud kaartidelt: ütle kohe, mis puudu on.
-    needed = {PRIMARY_CARD_ID, NEW_SAVERS_CARD_ID, TKF_BY_TYPE_CARD_ID, FINANCIALS_CARD_ID, FINANCIALS_TREND_CARD_ID, *SURVIVOR_CARDS, *VP_GOAL_CARDS}
+    needed = {PRIMARY_CARD_ID, NEW_SAVERS_CARD_ID, TKF_BY_TYPE_CARD_ID, FINANCIALS_CARD_ID, FINANCIALS_TREND_CARD_ID, COSTS_TREND_CARD_ID, *SURVIVOR_CARDS, *VP_GOAL_CARDS}
     available = {card['id'] for card in client.cards() if card['grant'] == 'granted'}
     missing = sorted(needed - available)
     if missing:
@@ -193,6 +196,7 @@ def fetch_monthly_data(year: int, month: int) -> dict:
     for card_id, card_name, display in (
         (FINANCIALS_CARD_ID, FINANCIALS_CARD_NAME, 'table'),
         (FINANCIALS_TREND_CARD_ID, FINANCIALS_TREND_CARD_NAME, 'bar'),
+        (COSTS_TREND_CARD_ID, COSTS_TREND_CARD_NAME, 'bar'),
     ):
         print(f"  Fetching [{card_id}] {card_name}...")
         try:

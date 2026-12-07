@@ -12601,54 +12601,54 @@ cards:
     data:
     - Eur: brutomarginaal pärast litsentsitasu
       Prognoos: 163740
-      Kuu Tulemus: 155619
-      Tulemus %: -0.05
+      Kuu Tulemus: 174540
+      Tulemus %: 0.07
       Eelmise Aasta Tulemus: 148653
-      YoY %: 0.05
-      YTD Tulemus: 1668041
+      YoY %: 0.17
+      YTD Tulemus: 1686963
       Eelmise Aasta YTD: 1493941
-      YTD YoY %: 0.12
-      Seis: hinnang
+      YTD YoY %: 0.13
+      Seis: tegelik, täpsustub
     - Eur: tööjõukulud
       Prognoos: -92014
-      Kuu Tulemus: -92014
-      Tulemus %: 0.0
+      Kuu Tulemus: -79623
+      Tulemus %: -0.13
       Eelmise Aasta Tulemus: -73240
-      YoY %: 0.26
-      YTD Tulemus: -956723
+      YoY %: 0.09
+      YTD Tulemus: -944332
       Eelmise Aasta YTD: -977202
-      YTD YoY %: -0.02
-      Seis: hinnang
+      YTD YoY %: -0.03
+      Seis: tegelik, täpsustub
     - Eur: mitmesugused tegevuskulud
       Prognoos: -28789
-      Kuu Tulemus: -28789
-      Tulemus %: 0.0
+      Kuu Tulemus: -26145
+      Tulemus %: -0.09
       Eelmise Aasta Tulemus: -24217
-      YoY %: 0.19
-      YTD Tulemus: -240682
+      YoY %: 0.08
+      YTD Tulemus: -238038
       Eelmise Aasta YTD: -258145
-      YTD YoY %: -0.07
-      Seis: hinnang
+      YTD YoY %: -0.08
+      Seis: tegelik, täpsustub
     - Eur: EBITDA/ärikasum
       Prognoos: 42937
-      Kuu Tulemus: 34816
-      Tulemus %: -0.19
+      Kuu Tulemus: 68772
+      Tulemus %: 0.6
       Eelmise Aasta Tulemus: 51196
-      YoY %: -0.32
-      YTD Tulemus: 470637
+      YoY %: 0.34
+      YTD Tulemus: 504593
       Eelmise Aasta YTD: 258595
-      YTD YoY %: 0.82
-      Seis: hinnang
+      YTD YoY %: 0.95
+      Seis: tegelik, täpsustub
     - Eur: puhaskasum
       Prognoos: 36627
-      Kuu Tulemus: 28506
-      Tulemus %: -0.22
+      Kuu Tulemus: 61852
+      Tulemus %: 0.69
       Eelmise Aasta Tulemus: 45631
-      YoY %: -0.38
-      YTD Tulemus: 404436
+      YoY %: 0.36
+      YTD Tulemus: 437783
       Eelmise Aasta YTD: 201837
-      YTD YoY %: 1.0
-      Seis: hinnang
+      YTD YoY %: 1.17
+      Seis: tegelik, täpsustub
     - Eur: litsentsitasu
       Prognoos: -76317
       Kuu Tulemus: -74404
@@ -12658,7 +12658,7 @@ cards:
       YTD Tulemus: -745637
       Eelmise Aasta YTD: -537893
       YTD YoY %: 0.39
-      Seis: hinnang
+      Seis: tegelik, täpsustub
   Brutomarginaal ja püsikulud 12 kuud:
     card_id: 2866
     display: bar
@@ -12692,13 +12692,13 @@ cards:
       Seis: tegelik
     - Kuu: '2026-11-01'
       Periood: 12 kuud kuni 11.2026
-      Brutomarginaal 12k: 2597031
+      Brutomarginaal 12k: 2615953
       Litsentsitasu 12k: 803159
-      Brutomarginaal pärast litsentsitasu 12k: 1793872
-      Püsikulud 12k: 1288861
-      EBITDA 12k: 505010
-      Brutomarginaal % mahust: 0.001617
-      Seis: hinnang
+      Brutomarginaal pärast litsentsitasu 12k: 1812794
+      Püsikulud 12k: 1273827
+      EBITDA 12k: 538967
+      Brutomarginaal % mahust: 0.001629
+      Seis: tegelik, täpsustub
   uute kogujate arv kuus:
     card_id: 2748
     display: derived
@@ -12973,6 +12973,50 @@ cards:
       uute III samba kogujate arv: 5381
     - reporting_year: '2026-01-01'
       uute III samba kogujate arv: 5571
+  Kulud kokku 12 kuud:
+    card_id: 3637
+    display: bar
+    data:
+    - Kuu: '2023-12-01'
+      Periood: 2023
+      Fondidega seotud kulud 12k: 326534
+      Litsentsitasu 12k: 0
+      Püsikulud 12k: 1268136
+      Arendus ja optsioonid 12k: 148972
+      Kulud kokku 12k: 1743642
+      Keskmine maht 12k: 557678924
+      Kulud % mahust: 0.003127
+      Seis: tegelik
+    - Kuu: '2024-12-01'
+      Periood: 2024
+      Fondidega seotud kulud 12k: 364652
+      Litsentsitasu 12k: 0
+      Püsikulud 12k: 1377464
+      Arendus ja optsioonid 12k: 332744
+      Kulud kokku 12k: 2074860
+      Keskmine maht 12k: 875880710
+      Kulud % mahust: 0.002369
+      Seis: tegelik
+    - Kuu: '2025-12-01'
+      Periood: 2025
+      Fondidega seotud kulud 12k: 472722
+      Litsentsitasu 12k: 595415
+      Püsikulud 12k: 1326803
+      Arendus ja optsioonid 12k: 313711
+      Kulud kokku 12k: 2708651
+      Keskmine maht 12k: 1190829919
+      Kulud % mahust: 0.002275
+      Seis: tegelik
+    - Kuu: '2026-11-01'
+      Periood: 12 kuud kuni 11.2026
+      Fondidega seotud kulud 12k: 550929
+      Litsentsitasu 12k: 803159
+      Püsikulud 12k: 1273827
+      Arendus ja optsioonid 12k: 157115
+      Kulud kokku 12k: 2785030
+      Keskmine maht 12k: 1606318742
+      Kulud % mahust: 0.001734
+      Seis: tegelik, täpsustub
 vp_goals:
   goal_1:
     card_id: 2631
